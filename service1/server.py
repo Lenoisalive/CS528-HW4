@@ -25,6 +25,15 @@ FORBIDDEN_COUNTRIES = {
 COUNTRY_LOOKUP = {country.casefold(): country for country in FORBIDDEN_COUNTRIES}
 CLOUD_LOGGING_ENABLED = os.environ.get("CLOUD_LOGGING_ENABLED", "false").lower() == "true"
 CLOUD_LOG_NAME = os.environ.get("CLOUD_LOG_NAME", "hw4-web-server")
+SERVER_ZONE = os.environ.get("HW4_INSTANCE_ZONE", "unknown").strip() or "unknown"
+
+
+@app.after_request
+def add_zone_header(response):
+    # deploy/startup.sh obtains this value from the GCE metadata server.
+    # Include the zone on error responses as well as successful downloads.
+    response.headers["X-Server-Zone"] = SERVER_ZONE
+    return response
 
 
 @lru_cache(maxsize=1)

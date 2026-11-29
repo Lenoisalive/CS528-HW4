@@ -1,0 +1,260 @@
+CRITICAL: Forbidden request from Syria
+FORBIDDEN REQUEST:
+Country: Syria
+File: 9422.html
+Method: GET
+Timestamp: 2026-11-29T18:01:03.158482+00:00
+Path: /9422.html
+Event ID: "2ab6ea7f-8d6a-4edd-b535-4076fc5e7369"
+Pub/Sub message ID: 23523620822639665
+Saved to GCS.
+CRITICAL: Forbidden request from Libya
+FORBIDDEN REQUEST:
+Country: Libya
+File: 2118.html
+Method: GET
+Timestamp: 2026-11-29T18:01:11.382564+00:00
+Path: /2118.html
+Event ID: "b7647a4a-a2cf-46d8-b012-d49bd40a2ff9"
+Pub/Sub message ID: 23525081192618803
+Saved to GCS.
+CRITICAL: Forbidden request from Iran
+FORBIDDEN REQUEST:
+Country: Iran
+File: 3930.html
+Method: GET
+Timestamp: 2026-11-29T18:01:12.834646+00:00
+Path: /3930.html
+Event ID: "29e8eebd-63b4-4bbb-bd6c-67c7c738839b"
+Pub/Sub message ID: 23525643657059009
+Saved to GCS.
+CRITICAL: Forbidden request from Myanmar
+FORBIDDEN REQUEST:
+Country: Myanmar
+File: 915.html
+Method: GET
+Timestamp: 2026-11-29T18:01:13.345525+00:00
+Path: /915.html
+Event ID: "90dae12e-c010-4ac9-b6d3-732ac6443ad4"
+Pub/Sub message ID: 23524871980089053
+Saved to GCS.
+CRITICAL: Forbidden request from Syria
+FORBIDDEN REQUEST:
+Country: Syria
+File: 5177.html
+Method: GET
+Timestamp: 2026-11-29T18:01:15.270267+00:00
+Path: /5177.html
+Event ID: "2481f937-2989-4de6-8cb2-a5fc5ebb2c59"
+Pub/Sub message ID: 23525449355536769
+Saved to GCS.
+CRITICAL: Forbidden request from Iran
+FORBIDDEN REQUEST:
+Country: Iran
+File: 7446.html
+Method: GET
+Timestamp: 2026-11-29T18:01:14.793471+00:00
+Path: /7446.html
+Event ID: "9f2fbdc5-42aa-47ad-9ed3-c26c3ff3cd03"
+Pub/Sub message ID: 23525433704006599
+Saved to GCS.
+CRITICAL: Forbidden request from Myanmar
+FORBIDDEN REQUEST:
+Country: Myanmar
+File: 9307.html
+Method: GET
+Timestamp: 2026-11-29T18:01:25.615910+00:00
+Path: /9307.html
+Event ID: "aa92f578-49dd-4664-800c-5d25c015c854"
+Pub/Sub message ID: 23526883160416241
+Saved to GCS.
+CRITICAL: Forbidden request from North Korea
+FORBIDDEN REQUEST:
+Country: North Korea
+File: 3661.html
+Method: GET
+Timestamp: 2026-11-29T18:01:26.382384+00:00
+Path: /3661.html
+Event ID: "481551c6-4327-4600-b06e-981dd8abe18a"
+Pub/Sub message ID: 23526198072786573
+Saved to GCS.
+CRITICAL: Forbidden request from Myanmar
+FORBIDDEN REQUEST:
+Country: Myanmar
+File: 181.html
+Method: GET
+Timestamp: 2026-11-29T18:01:26.987543+00:00
+Path: /181.html
+Event ID: "e9619fad-1ae4-4b3f-8c05-ada659a31982"
+Pub/Sub message ID: 23526590812451842
+Saved to GCS.
+CRITICAL: Forbidden request from Syria
+FORBIDDEN REQUEST:
+Country: Syria
+File: 6122.html
+Method: GET
+Timestamp: 2026-11-29T18:01:27.653111+00:00
+Path: /6122.html
+Event ID: "270a4231-ff5d-4aec-a2ce-00c301e44541"
+Pub/Sub message ID: 23524944418383078
+Saved to GCS.
+CRITICAL: Forbidden request from Sudan
+FORBIDDEN REQUEST:
+Country: Sudan
+File: 605.html
+Method: GET
+Timestamp: 2026-11-29T18:01:29.575316+00:00
+Path: /605.html
+Event ID: "c9696b35-6269-406a-822f-4d48036ff310"
+Pub/Sub message ID: 23525932431104579
+Saved to GCS.
+CRITICAL: Forbidden request from Libya
+FORBIDDEN REQUEST:
+Country: Libya
+File: 11409.html
+Method: GET
+Timestamp: 2026-11-29T18:01:29.270076+00:00
+Path: /11409.html
+Event ID: "f8acb376-6173-4b73-bc21-b714aaea4015"
+Pub/Sub message ID: 23525341136664786
+Saved to GCS.
+CRITICAL: Forbidden request from Iran
+FORBIDDEN REQUEST:
+Country: Iran
+File: 4892.html
+Method: GET
+Timestamp: 2026-11-29T18:01:29.724344+00:00
+Path: /4892.html
+Event ID: "6b7d9f7a-b628-4e51-a494-fc14362dc43b"
+Pub/Sub message ID: 23525495091074564
+Saved to GCS.
+CRITICAL: Forbidden request from Cuba
+FORBIDDEN REQUEST:
+Country: Cuba
+File: 83.html
+Method: GET
+Timestamp: 2026-11-29T18:01:30.253375+00:00
+Path: /83.html
+Event ID: "079cd58d-3ee3-448f-9495-7f5b5c0d02f6"
+Pub/Sub message ID: 23526849230989974
+Saved to GCS.
+CRITICAL: Forbidden request from Iraq
+FORBIDDEN REQUEST:
+Country: Iraq
+File: 2004.html
+Method: GET
+Timestamp: 2026-11-29T18:01:33.269810+00:00
+Path: /2004.html
+Event ID: "5451a2c5-9e48-43a1-9d1b-e04c11338ee7"
+Pub/Sub message ID: 23525128061250064
+Saved to GCS.
+CRITICAL: Forbidden request from Zimbabwe
+FORBIDDEN REQUEST:
+Country: Zimbabwe
+File: 9457.html
+Method: GET
+Timestamp: 2026-11-29T18:01:33.655145+00:00
+Path: /9457.html
+Event ID: "9c30e234-d3a5-4c22-9c78-de20bc35a4c9"
+Pub/Sub message ID: 23524054844607586
+Saved to GCS.
+CRITICAL: Forbidden request from North Korea
+FORBIDDEN REQUEST:
+Country: North Korea
+File: 6009.html
+Method: GET
+Timestamp: 2026-11-29T18:01:37.461023+00:00
+Path: /6009.html
+Event ID: "d2ca9a08-fb0f-4b01-aefe-725e9d256cf0"
+Pub/Sub message ID: 23526590812507367
+Saved to GCS.
+CRITICAL: Forbidden request from Sudan
+FORBIDDEN REQUEST:
+Country: Sudan
+File: 1187.html
+Method: GET
+Timestamp: 2026-11-29T18:01:37.565951+00:00
+Path: /1187.html
+Event ID: "64416fa9-85cc-4a9b-9af1-933ce867d9a0"
+Pub/Sub message ID: 23524363701158215
+Saved to GCS.
+CRITICAL: Forbidden request from Iran
+FORBIDDEN REQUEST:
+Country: Iran
+File: 9389.html
+Method: GET
+Timestamp: 2026-11-29T18:01:38.852050+00:00
+Path: /9389.html
+Event ID: "2e3d210a-3bfd-4f65-851b-341e4384f17b"
+Pub/Sub message ID: 23524274888031516
+Saved to GCS.
+CRITICAL: Forbidden request from Syria
+FORBIDDEN REQUEST:
+Country: Syria
+File: 7884.html
+Method: GET
+Timestamp: 2026-11-29T18:01:39.026680+00:00
+Path: /7884.html
+Event ID: "5a2cdc31-d25d-4783-8e95-f86821a3555c"
+Pub/Sub message ID: 23526458178759739
+Saved to GCS.
+CRITICAL: Forbidden request from Cuba
+FORBIDDEN REQUEST:
+Country: Cuba
+File: 7675.html
+Method: GET
+Timestamp: 2026-11-29T18:01:39.440518+00:00
+Path: /7675.html
+Event ID: "dd68dfc4-8795-4fc9-ba0a-113c12fac5dd"
+Pub/Sub message ID: 23525458590634725
+Saved to GCS.
+CRITICAL: Forbidden request from Myanmar
+FORBIDDEN REQUEST:
+Country: Myanmar
+File: 5081.html
+Method: GET
+Timestamp: 2026-11-29T18:01:40.775309+00:00
+Path: /5081.html
+Event ID: "bb10f5d5-cb30-45f4-bf41-aa1d12cc225e"
+Pub/Sub message ID: 23526129301593958
+Saved to GCS.
+CRITICAL: Forbidden request from Myanmar
+FORBIDDEN REQUEST:
+Country: Myanmar
+File: 496.html
+Method: GET
+Timestamp: 2026-11-29T18:01:41.054113+00:00
+Path: /496.html
+Event ID: "6e5d18e4-e36d-4a2b-8bc2-b38a114965c5"
+Pub/Sub message ID: 23526752406800390
+Saved to GCS.
+CRITICAL: Forbidden request from Iraq
+FORBIDDEN REQUEST:
+Country: Iraq
+File: 6888.html
+Method: GET
+Timestamp: 2026-11-29T18:01:44.261534+00:00
+Path: /6888.html
+Event ID: "c6ec88f5-48ee-4cdc-81cd-bbcac5c72970"
+Pub/Sub message ID: 23524400166776991
+Saved to GCS.
+CRITICAL: Forbidden request from Iraq
+FORBIDDEN REQUEST:
+Country: Iraq
+File: 6641.html
+Method: GET
+Timestamp: 2026-11-29T18:01:46.373289+00:00
+Path: /6641.html
+Event ID: "5b076fbb-07f1-48c3-9da3-5e33da401478"
+Pub/Sub message ID: 23526617393328262
+Saved to GCS.
+CRITICAL: Forbidden request from Iraq
+FORBIDDEN REQUEST:
+Country: Iraq
+File: 4003.html
+Method: GET
+Timestamp: 2026-11-29T18:01:47.032574+00:00
+Path: /4003.html
+Event ID: "6b8840d7-a494-42db-abd4-f0ed1c09525f"
+Pub/Sub message ID: 23524680561511561
+Saved to GCS.

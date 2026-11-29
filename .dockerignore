@@ -1,0 +1,6 @@
+# Only the web service is needed to build this image.
+**
+!service1/
+!service1/Dockerfile
+!service1/requirements.txt
+!service1/server.py

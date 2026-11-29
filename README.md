@@ -4,6 +4,8 @@
 
 Building on HW4, this project runs two Python Flask web servers in different Google Cloud zones behind a regional external passthrough Network Load Balancer. Both servers retrieve Cloud Storage files through HTTP GET/POST requests and publish banned-country events to a Pub/Sub subscriber on a separate VM. Each response includes an `X-Server-Zone` header. A Python client records requests and backend zones to measure traffic distribution, failover, and recovery. The original HW4 stress-testing tools are also retained.
 
+Homework 9 adds a containerized Web server deployed on GKE using command-line configuration. It verifies HTTP 404/501 responses and Cloud Logging, and runs the provided client on an Ubuntu VM to request Cloud Storage files. Banned-country requests are delivered through Pub/Sub to the existing monitoring application on a separate VM.
+
 ## 2. File Structure
 
 ```mermaid
@@ -13,6 +15,8 @@ flowchart LR
     root --> service1[service1/]
     service1 --> server[server.py]
     service1 --> requirements1[requirements.txt]
+    service1 --> dockerfile[Dockerfile: HW9 Web image]
+    root --> dockerignore[.dockerignore]
     root --> service2[service2/]
     service2 --> subscriber[subscriber.py]
     service2 --> requirements2[requirements.txt]
@@ -22,6 +26,7 @@ flowchart LR
     deployment --> units[hw4-web.service<br/>hw4-forbidden.service]
     deployment --> validator[validate_resource.py]
     deployment --> loadbalancer[load-balancer.sh]
+    deployment --> gke[gke.sh: HW9 image and GKE deployment]
     root --> pythonclient[client/]
     pythonclient --> zoneclient[http_client.py]
     root --> stress[stress/]
@@ -30,9 +35,12 @@ flowchart LR
     stress --> plotting[plot_performance.py]
     stress --> plotdeps[requirements-plot.txt]
     root --> originalclient[http-client: original executable]
+    root --> linuxclient[http-client_linux: Linux x86-64 client]
     root --> results[results/]
     results --> baseline[baseline-20261118T031823Z.csv]
     results --> failover[failover-20261118T032612Z.csv]
+    results --> gkeclient[gke-client-500.log]
+    results --> gkesubscriber[gke-subscriber.log]
     root --> figure[performance.png]
     root --> license[LICENSE]
     root --> ignore[.gitignore]
@@ -167,6 +175,54 @@ AUTH_MODE=adc PROJECT_ID=cs-528-508021 BUCKET_NAME=cs528hw2 \
 ```
 
 The ADC identity needs subscription-consumption permissions and read/create/delete permissions for `forbidden_requests/log.txt` in the bucket. A local subscriber on the same subscription shares messages with the VM subscriber; run it only when intentionally testing that setup.
+
+### HW9 Start and Run
+
+Reuse the existing bucket, Pub/Sub topic/subscription, and subscriber VM configured above. HW9 uses its own GKE LoadBalancer; the old Web VMs and regional load balancer are not required. Run the following commands from the repository root with Docker Desktop running, `gcloud` authenticated, and `kubectl` installed.
+
+Install the GKE authentication plugin, then build/upload the Linux AMD64 image and deploy it:
+
+```bash
+gcloud components install gke-gcloud-auth-plugin
+bash deploy/gke.sh image
+bash deploy/gke.sh deploy
+```
+
+Start the existing subscriber VM for banned-country notifications:
+
+```bash
+gcloud compute instances start forbidden-service-vm \
+  --project=cs-528-508021 --zone=us-central1-a
+```
+
+For the provided Linux client, create an Ubuntu 24.04 VM once (skip creation if `http-client-ubuntu` already exists). The executable requires `GLIBC_2.38`, which the previously tested Debian 12 image does not provide.
+
+```bash
+gcloud compute instances create http-client-ubuntu \
+  --project=cs-528-508021 --zone=us-central1-a \
+  --machine-type=e2-micro \
+  --image-family=ubuntu-2404-lts-amd64 --image-project=ubuntu-os-cloud \
+  --boot-disk-size=10GB --no-service-account --no-scopes
+
+gcloud compute scp http-client_linux http-client-ubuntu:~/http-client_linux \
+  --project=cs-528-508021 --zone=us-central1-a
+
+gcloud compute ssh http-client-ubuntu \
+  --project=cs-528-508021 --zone=us-central1-a
+```
+
+In the VM's SSH session, replace `<GKE_EXTERNAL_IP>` with the deployment's IP and run:
+
+```bash
+GKE_IP='<GKE_EXTERNAL_IP>'
+chmod +x ~/http-client_linux
+~/http-client_linux -d "$GKE_IP" -p 80 -b none -w none \
+  -n 500 -i 11999 -r 42 -t 30 -v > ~/client-500.log 2>&1
+```
+
+The bucket contains files `0.html` through `11999.html`. The recorded run produced 474 HTTP 200 responses and 26 expected HTTP 400 banned-country refusals, covering 493 distinct requested files; the subscriber printed 26 matching notifications. Logs are saved locally in `results/gke-client-500.log` and `results/gke-subscriber.log`.
+
+For manual verification, GET `/8069.html` should return 200, GET `/missing-gke-demo-404.html` should return 404, and PUT, DELETE, HEAD, CONNECT, OPTIONS, TRACE, and PATCH should return 501. Sending `X-country: Iran` should return 400 and produce a notification in `sudo journalctl -u hw4-forbidden` on the subscriber VM. In the browser, use the Network panel for 200/404 and a same-origin `fetch("/8069.html", {method: "PUT"})` for 501.
 
 ## 4. Stress Test Performance
 
